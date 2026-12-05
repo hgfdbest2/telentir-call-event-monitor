@@ -1,0 +1,21 @@
+{
+  "name": "telentir-call-event-monitor",
+  "version": "1.0.0",
+  "description": "Open-source telentir call event monitor built around the Telentir voice AI platform and public developer surface.",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@silyze/telentir-sdk": "^1.0.0",
+    "typescript": "^5.0.0"
+  },
+  "devDependencies": {
+    "jest": "^29.0.0",
+    "ts-jest": "^29.0.0",
+    "@types/jest": "^29.0.0",
+    "ts-loader": "^9.0.0"
+  }
+}
