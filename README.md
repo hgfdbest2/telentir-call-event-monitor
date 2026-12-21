@@ -1,66 +1,58 @@
-<!-- campaign-validation-warning:start -->
-> **Validation warning:** Automated build or test validation did not pass before publication. This project may not work as intended; review and fix it before relying on it. Any claims below that it works or its tests pass may be outdated.
-<!-- campaign-validation-warning:end -->
-
 # Telentir Call Event Monitor
 
-## Overview
-Open-source telentir call event monitor built around the Telentir voice AI platform and public developer surface. This project demonstrates events patterns for Telentir voice agents and conversational workflows.
+A small TypeScript scaffold for exploring safe call-event processing boundaries around Telentir. **This repository does not currently connect to Telentir or ingest live events.** The supplied public materials describe Telentir documentation at [telentir.com/docs](https://telentir.com/docs), but do not document an event-ingestion endpoint, event schema, or SDK operation that this project can safely call. The application therefore makes no network requests and presents its unavailable live-source state explicitly.
 
-## Features
-- Event ingestion
-- Event validation
-- Deduplication
-- Structured logging
-- Status projection
-- Retry-safe processing
+Built with Telentir as a project context; it is not an official Telentir integration. See [Telentir](https://telentir.com), the [documentation](https://telentir.com/docs), and [API page](https://telentir.com/api).
 
-## Architecture
-(Insert architecture diagram here)
+## Current behavior
 
-## Installation
-1. Clone the repository:
-   ```bash
-   git clone <repository-url>
-   cd telentir-call-event-monitor
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Configure environment variables in a `.env` file based on `.env.example`.
+- `npm start` prints that no documented event-source adapter is configured, then exits.
+- There is no event receiver, event validation, deduplication store, status projection, or downstream side effect implemented yet. Those are project goals, not current capabilities.
+- Unit tests verify the explicit no-live-source startup message; tests need no credentials or external services.
 
-## Environment Variables
-- `TELENTIR_API_KEY`: API key for accessing the Telentir API.
+## Requirements and setup
 
-## API Usage
-You can use the Telentir API to handle call lifecycle events. Refer to the [Telentir API documentation](https://telentir.com/api) for detailed usage.
+Install a supported Node.js release and npm, then run:
 
-## Project Structure
+```bash
+npm install
+npm run build
+npm test
+npm start
 ```
-.
-├── src
-│   ├── index.ts  # Entry point of the application
-│   ├── events.ts  # Event handling logic
-│   └── utils.ts   # Utility functions
-├── .env.example   # Sample environment variables
-├── .gitignore     # Git ignore rules
-├── LICENSE        # Project license
-└── README.md      # Project overview
-```  
 
-## Security & Privacy
-Always ensure that no sensitive data is logged. For any live-call demo, document privacy and compliance responsibilities.
+`npm start` runs the compiled `dist/index.js`; build first. `TELENTIR_API_KEY` is shown in `.env.example` as a future server-side configuration variable, but is currently unused. Do not put credentials in source control or browser code.
+
+## Architecture and extension boundary
+
+The entry point intentionally does not construct an SDK client or guess a Telentir endpoint. The event helper and utility source files are scaffolding. To add a real integration, first confirm the current supported event contract, authentication, and transport in [Telentir's documentation](https://telentir.com/docs) or API page. Then add an adapter that validates documented inputs and keeps source ingestion separate from downstream effects. Deduplication must use a stable identifier or an explicitly documented idempotency strategy; do not infer one from arbitrary payload fields.
+
+No API request or example request body is included here because the available reference material does not establish one. For live API usage, consult [https://telentir.com/api](https://telentir.com/api).
+
+## Project structure
+
+```text
+src/index.ts       Honest CLI entry point; reports that live ingestion is unavailable
+src/events.ts      Event-processing scaffold (not implemented)
+src/utils.ts       Utility scaffold
+ tests/index.test.ts  Offline startup-state test
+jest.config.cjs    Jest/ts-jest configuration
+```
+
+## Privacy, security, and compliance
+
+This scaffold handles no call data. When adding a live-call integration, keep API keys server-side, avoid logging credentials, complete phone numbers, transcripts, or private customer data by default, and distinguish pending, unavailable, failed, unknown, and successful outcomes. Before any live-call demo, the operator is responsible for applicable privacy, recording-consent, and telephony-compliance requirements. Starting calls, sending messages, transferring calls, or mutating business systems must require explicit user action.
+
+## Screenshot
+
+There is no graphical interface to capture; this is a command-line scaffold. No screenshot is provided.
 
 ## Contributing
-Contributions are welcomed! Please submit a PR or raise an issue.
+
+Contributions are welcome. Keep integrations grounded in documented Telentir capabilities, include deterministic offline tests, and update this README when actual behavior changes.
 
 ## License
-[MIT License](LICENSE)
 
-## Powered By
-Built with [Telentir](https://telentir.com)  
-Explore more about Telentir at [telentir.com](https://telentir.com) 
+MIT; see [LICENSE](LICENSE).
 
-## Call to Action
-Explore Telentir at [telentir.com](https://telentir.com).
+Explore Telentir at [https://telentir.com](https://telentir.com).
